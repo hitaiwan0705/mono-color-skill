@@ -6,34 +6,44 @@
     {"id": "substrate_pale_beige", "name": "Pale Beige", "hex": "#F5F1E8", "role": "substrate", "counts_as_ink": false, "use_for": ["tactile", "food", "travel", "intimate", "archive", "explicit nostalgia"]}
   ],
   "defaults": {
-    "substrate_id": "substrate_neutral_white",
-    "style_direction": "contemporary editorial",
-    "palette_id": "palette_cobalt_terracotta",
-    "mode": "controlled two-ink",
-    "dominant_percent": [70, 85],
-    "accent_percent": [15, 30],
-    "one_ink_when": ["explicit one-ink request", "explicit monochrome request", "one named ink without a second color"]
+      "substrate_id": "substrate_neutral_white",
+      "style_direction": "contemporary editorial",
+      "palette_id": "palette_cobalt_terracotta",
+      "mode": "controlled two-ink",
+      "dominant_percent": [
+          70,
+          85
+      ],
+      "accent_percent": [
+          15,
+          30
+      ],
+      "one_ink_when": [
+          "explicit one-ink request",
+          "explicit monochrome request",
+          "one named ink without a second color"
+      ]
   },
   "inks": [
-    {"id": "ink_cobalt", "name": "Cobalt", "hex": "#2148B8", "moods": ["knowledge", "city", "music", "culture"]},
-    {"id": "ink_royal_blue", "name": "Royal Blue", "hex": "#2058D4", "moods": ["youth", "fashion", "movement"]},
-    {"id": "ink_botanical_green", "name": "Botanical Green", "hex": "#008A4B", "moods": ["botanical", "ecology", "archive"]},
-    {"id": "ink_mint_green", "name": "Mint Green", "hex": "#5EB783", "moods": ["observation", "nature", "quiet"]},
-    {"id": "ink_terracotta", "name": "Terracotta Orange", "hex": "#C65F38", "moods": ["travel", "summer", "food", "tactile"]},
-    {"id": "ink_signal_red", "name": "Signal Red", "hex": "#C83232", "moods": ["declaration", "music", "event", "civic"]},
-    {"id": "ink_aubergine", "name": "Aubergine", "hex": "#63365F", "moods": ["literature", "cinema", "night", "intimate"]},
-    {"id": "ink_charcoal", "name": "Charcoal", "hex": "#30343A", "moods": ["architecture", "photography", "research"]},
-    {"id": "ink_powder_blue", "name": "Powder Blue", "hex": "#9EB8D3", "moods": ["guide", "information"]},
-    {"id": "ink_oxblood", "name": "Oxblood", "hex": "#8F3434", "moods": ["bookstore", "archive", "natural wine"]},
-    {"id": "ink_electric_blue", "name": "Electric Blue", "hex": "#173AE3", "moods": ["culture", "contrast"]},
-    {"id": "ink_carbon", "name": "Carbon", "hex": "#242321", "moods": ["culture", "image-led"]},
-    {"id": "ink_mint_charcoal", "name": "Warm Charcoal", "hex": "#302D2E", "moods": ["journal", "essay"]},
-    {"id": "ink_ultramarine", "name": "Ultramarine", "hex": "#263E99", "moods": ["movement", "urban", "youth"]},
-    {"id": "ink_safety_orange", "name": "Safety Orange", "hex": "#E55D2B", "moods": ["movement", "object", "urban"]},
-    {"id": "ink_cyan", "name": "Cyan", "hex": "#159DDA", "moods": ["product", "playful", "exhibition"]},
-    {"id": "ink_brick_red", "name": "Brick Red", "hex": "#B64032", "moods": ["product", "playful", "exhibition"]},
-    {"id": "ink_tangerine", "name": "Tangerine", "hex": "#E46C2D", "moods": ["market", "festival", "notice"]},
-    {"id": "ink_slate_blue", "name": "Slate Blue", "hex": "#4773A5", "moods": ["market", "festival", "notice"]}
+    {"id": "ink_cobalt", "name": "Cobalt", "hex": "#2148B8", "moods": ["knowledge", "city", "music", "culture"], "screen_use": {"contrast": {"substrate_neutral_white": 7.48, "substrate_cool_gray": 6.43, "substrate_pale_beige": 6.94}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 7.48, "carbon_text_on_ink": 2.01}},
+    {"id": "ink_royal_blue", "name": "Royal Blue", "hex": "#2058D4", "moods": ["youth", "fashion", "movement"], "screen_use": {"contrast": {"substrate_neutral_white": 5.89, "substrate_cool_gray": 5.06, "substrate_pale_beige": 5.47}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 5.89, "carbon_text_on_ink": 2.55}},
+    {"id": "ink_botanical_green", "name": "Botanical Green", "hex": "#008A4B", "moods": ["botanical", "ecology", "archive"], "screen_use": {"contrast": {"substrate_neutral_white": 4.24, "substrate_cool_gray": 3.64, "substrate_pale_beige": 3.93}, "text": {"substrate_neutral_white": "large", "substrate_cool_gray": "large", "substrate_pale_beige": "large"}, "paper_text_on_ink": 4.24, "carbon_text_on_ink": 3.54}},
+    {"id": "ink_mint_green", "name": "Mint Green", "hex": "#5EB783", "moods": ["observation", "nature", "quiet"], "screen_use": {"contrast": {"substrate_neutral_white": 2.34, "substrate_cool_gray": 2.01, "substrate_pale_beige": 2.17}, "text": {"substrate_neutral_white": "fill-only", "substrate_cool_gray": "fill-only", "substrate_pale_beige": "fill-only"}, "paper_text_on_ink": 2.34, "carbon_text_on_ink": 6.41}},
+    {"id": "ink_terracotta", "name": "Terracotta Orange", "hex": "#C65F38", "moods": ["travel", "summer", "food", "tactile"], "screen_use": {"contrast": {"substrate_neutral_white": 3.94, "substrate_cool_gray": 3.39, "substrate_pale_beige": 3.66}, "text": {"substrate_neutral_white": "large", "substrate_cool_gray": "large", "substrate_pale_beige": "large"}, "paper_text_on_ink": 3.94, "carbon_text_on_ink": 3.81}},
+    {"id": "ink_signal_red", "name": "Signal Red", "hex": "#C83232", "moods": ["declaration", "music", "event", "civic"], "screen_use": {"contrast": {"substrate_neutral_white": 5.07, "substrate_cool_gray": 4.36, "substrate_pale_beige": 4.71}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "large", "substrate_pale_beige": "body"}, "paper_text_on_ink": 5.07, "carbon_text_on_ink": 2.96}},
+    {"id": "ink_aubergine", "name": "Aubergine", "hex": "#63365F", "moods": ["literature", "cinema", "night", "intimate"], "screen_use": {"contrast": {"substrate_neutral_white": 9.03, "substrate_cool_gray": 7.76, "substrate_pale_beige": 8.38}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 9.03, "carbon_text_on_ink": 1.66}},
+    {"id": "ink_charcoal", "name": "Charcoal", "hex": "#30343A", "moods": ["architecture", "photography", "research"], "screen_use": {"contrast": {"substrate_neutral_white": 11.97, "substrate_cool_gray": 10.28, "substrate_pale_beige": 11.1}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 11.97, "carbon_text_on_ink": 1.25}},
+    {"id": "ink_powder_blue", "name": "Powder Blue", "hex": "#9EB8D3", "moods": ["guide", "information"], "screen_use": {"contrast": {"substrate_neutral_white": 1.96, "substrate_cool_gray": 1.68, "substrate_pale_beige": 1.82}, "text": {"substrate_neutral_white": "fill-only", "substrate_cool_gray": "fill-only", "substrate_pale_beige": "fill-only"}, "paper_text_on_ink": 1.96, "carbon_text_on_ink": 7.66}},
+    {"id": "ink_oxblood", "name": "Oxblood", "hex": "#8F3434", "moods": ["bookstore", "archive", "natural wine"], "screen_use": {"contrast": {"substrate_neutral_white": 7.41, "substrate_cool_gray": 6.37, "substrate_pale_beige": 6.88}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 7.41, "carbon_text_on_ink": 2.03}},
+    {"id": "ink_electric_blue", "name": "Electric Blue", "hex": "#173AE3", "moods": ["culture", "contrast"], "screen_use": {"contrast": {"substrate_neutral_white": 7.3, "substrate_cool_gray": 6.27, "substrate_pale_beige": 6.77}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 7.3, "carbon_text_on_ink": 2.06}},
+    {"id": "ink_carbon", "name": "Carbon", "hex": "#242321", "moods": ["culture", "image-led"], "screen_use": {"contrast": {"substrate_neutral_white": 15.02, "substrate_cool_gray": 12.9, "substrate_pale_beige": 13.93}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 15.02, "carbon_text_on_ink": 1.0}},
+    {"id": "ink_mint_charcoal", "name": "Warm Charcoal", "hex": "#302D2E", "moods": ["journal", "essay"], "screen_use": {"contrast": {"substrate_neutral_white": 13.04, "substrate_cool_gray": 11.2, "substrate_pale_beige": 12.09}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 13.04, "carbon_text_on_ink": 1.15}},
+    {"id": "ink_ultramarine", "name": "Ultramarine", "hex": "#263E99", "moods": ["movement", "urban", "youth"], "screen_use": {"contrast": {"substrate_neutral_white": 9.0, "substrate_cool_gray": 7.73, "substrate_pale_beige": 8.35}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 9.0, "carbon_text_on_ink": 1.67}},
+    {"id": "ink_safety_orange", "name": "Safety Orange", "hex": "#E55D2B", "moods": ["movement", "object", "urban"], "screen_use": {"contrast": {"substrate_neutral_white": 3.39, "substrate_cool_gray": 2.91, "substrate_pale_beige": 3.14}, "text": {"substrate_neutral_white": "large", "substrate_cool_gray": "fill-only", "substrate_pale_beige": "large"}, "paper_text_on_ink": 3.39, "carbon_text_on_ink": 4.44}},
+    {"id": "ink_cyan", "name": "Cyan", "hex": "#159DDA", "moods": ["product", "playful", "exhibition"], "screen_use": {"contrast": {"substrate_neutral_white": 2.92, "substrate_cool_gray": 2.51, "substrate_pale_beige": 2.71}, "text": {"substrate_neutral_white": "fill-only", "substrate_cool_gray": "fill-only", "substrate_pale_beige": "fill-only"}, "paper_text_on_ink": 2.92, "carbon_text_on_ink": 5.13}},
+    {"id": "ink_brick_red", "name": "Brick Red", "hex": "#B64032", "moods": ["product", "playful", "exhibition"], "screen_use": {"contrast": {"substrate_neutral_white": 5.33, "substrate_cool_gray": 4.58, "substrate_pale_beige": 4.94}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "body", "substrate_pale_beige": "body"}, "paper_text_on_ink": 5.33, "carbon_text_on_ink": 2.82}},
+    {"id": "ink_tangerine", "name": "Tangerine", "hex": "#E46C2D", "moods": ["market", "festival", "notice"], "screen_use": {"contrast": {"substrate_neutral_white": 3.1, "substrate_cool_gray": 2.66, "substrate_pale_beige": 2.87}, "text": {"substrate_neutral_white": "large", "substrate_cool_gray": "fill-only", "substrate_pale_beige": "fill-only"}, "paper_text_on_ink": 3.1, "carbon_text_on_ink": 4.85}},
+    {"id": "ink_slate_blue", "name": "Slate Blue", "hex": "#4773A5", "moods": ["market", "festival", "notice"], "screen_use": {"contrast": {"substrate_neutral_white": 4.71, "substrate_cool_gray": 4.05, "substrate_pale_beige": 4.37}, "text": {"substrate_neutral_white": "body", "substrate_cool_gray": "large", "substrate_pale_beige": "large"}, "paper_text_on_ink": 4.71, "carbon_text_on_ink": 3.19}}
   ],
   "palettes": [
     {"id": "palette_cobalt", "mode": "pure one-ink", "ink_ids": ["ink_cobalt"]},
@@ -46,5 +56,28 @@
     {"id": "palette_botanical_oxblood", "mode": "complementary duotone", "ink_ids": ["ink_botanical_green", "ink_oxblood"]},
     {"id": "palette_cyan_brick_red", "mode": "overprint duotone", "ink_ids": ["ink_cyan", "ink_brick_red"]},
     {"id": "palette_mint_charcoal", "mode": "chromatic + black", "ink_ids": ["ink_mint_green", "ink_mint_charcoal"]}
-  ]
+  ],
+  "screen_rules": {
+      "standard": "WCAG 2.1 AA",
+      "applies_to": [
+          "web page",
+          "slide deck",
+          "handout",
+          "chart",
+          "diagram"
+      ],
+      "body_text_min_contrast": 4.5,
+      "large_text_min_contrast": 3.0,
+      "large_text_definition": ">=24px regular or >=18.66px bold (18pt / 14pt bold)",
+      "graphics_min_contrast": 3.0,
+      "text_levels": {
+          "body": "any text size on every substrate",
+          "large": "large text, icons, chart marks, UI outlines only; never body copy or microcopy",
+          "fill-only": "never text or a lone meaningful mark on paper; use as a filled plate with paper_text_on_ink >= 4.5 or pair with a labeled darker ink",
+          "note": "Levels are per substrate: an ink may be body-safe on Neutral White and large-only on Pale Beige. For a filled plate, use paper text when paper_text_on_ink >= 4.5, otherwise Carbon text when carbon_text_on_ink >= 4.5."
+      },
+      "screens": "Tints of an ink (density screens) are allowed on screen and do not count as extra inks; any text on a screen must be re-checked against the screen color.",
+      "identity_not_color_alone": "When two inks or screens encode categories, repeat the meaning with a word, fill-versus-outline, or line style.",
+      "single_theme": "A printed-paper system may ship one light theme by choice; paint the substrate explicitly as the page background."
+  }
 }

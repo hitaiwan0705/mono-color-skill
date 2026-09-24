@@ -72,5 +72,67 @@
     "Choose at most one orientation event: rotated title, vertical stack, interlocked word, or handwritten interruption.",
     "Within a multi-image series, consistency comes from ink, spacing, plate logic, and microtype discipline; display fonts may change with the content.",
     "Never reproduce distinctive lettering, wording, or exact line breaks from a reference image."
-  ]
+  ],
+  "cjk": {
+    "families": [
+      {
+        "id": "cjk_sans",
+        "name": "思源黑體 Noto Sans CJK",
+        "web_fallback": "Noto Sans TC (Google Fonts)",
+        "stack": "'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+        "default": true,
+        "use_for": [
+          "body text",
+          "labels",
+          "captions",
+          "tables",
+          "charts and diagrams",
+          "forms",
+          "slides body",
+          "any text that must pass WCAG"
+        ],
+        "weights": [
+          400,
+          500,
+          700,
+          900
+        ]
+      },
+      {
+        "id": "cjk_serif",
+        "name": "思源宋體 Noto Serif CJK",
+        "web_fallback": "Noto Serif TC (Google Fonts)",
+        "stack": "'Noto Serif CJK TC', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif",
+        "default": false,
+        "use_for": [
+          "display title when the piece needs personality",
+          "literary or reflective headlines",
+          "pull quotes",
+          "one DECISION or statement line"
+        ],
+        "weights": [
+          600,
+          900
+        ]
+      }
+    ],
+    "role_mapping": {
+      "type_literary": "cjk_serif",
+      "type_cultural_grotesk": "cjk_sans",
+      "type_condensed_civic": "cjk_sans",
+      "type_programmatic": "cjk_sans",
+      "type_rotated_display": "cjk_serif or cjk_sans by silhouette",
+      "type_handwritten_interjection": "cjk_sans (handwriting stays Latin or hand-lettered image)",
+      "type_typographic_object": "cjk_serif or cjk_sans by word shape"
+    },
+    "rules": [
+      "Noto Sans CJK is the default for every CJK string; switch to Noto Serif CJK only when the text is a display or personality moment.",
+      "Never set Noto Serif CJK below 20px on screen or for body copy, labels, charts, or microcopy.",
+      "Screen minimums: body 16px, captions and chart labels 12px; slides 24px minimum.",
+      "CJK body line-height 1.6-1.8; do not letter-space CJK body text; do not apply uppercase or tracked-mono treatments to CJK labels.",
+      "Pair the Latin display or support face from the chosen role with the CJK family on the same element (Latin face first, CJK family second) so mixed strings resolve consistently.",
+      "Load the web fallback from Google Fonts when the output is a web page or slide deck; local Noto CJK names come first for offline viewing.",
+      "Width budget for CJK labels: 1em per full-width character, 0.6em per Latin character."
+    ]
+  }
 }

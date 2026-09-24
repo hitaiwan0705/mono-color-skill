@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- WCAG 2.1 AA screen-use data for every ink: contrast on each substrate, a per-substrate text level (`body`, `large`, `fill-only`), and paper/Carbon text contrast on filled plates, with validator coverage.
+- `screen_rules` in `colors.json` and a "Screen, Slides, and Handout Use" section for applying the system as a CIS to web pages, decks, handouts, charts, and diagrams.
+- CJK typefaces: 思源黑體 Noto Sans CJK as the default for all CJK text and 思源宋體 Noto Serif CJK for personality moments only, with role mapping and screen minimums.
+
 ### Changed
 
 - Replaced the fixed warm-ivory default with adaptive Neutral White, Cool Gray, or Pale Beige substrates selected from image and ink contrast; contemporary editorial is now the default and vintage aging is opt-in.

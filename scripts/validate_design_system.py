@@ -105,6 +105,34 @@ ink_ids = require_unique(inks, "ink")
 if any(not HEX_COLOR.fullmatch(ink.get("hex", "")) for ink in inks):
     fail("every ink must use an uppercase hex color")
 
+def _lum(hex_color: str) -> float:
+    channels = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    channels = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+
+def _contrast(a: str, b: str) -> float:
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+substrate_hex = {substrate["id"]: substrate["hex"] for substrate in substrates}
+for ink in inks:
+    screen = ink.get("screen_use")
+    if not isinstance(screen, dict):
+        fail(f"{ink['id']} needs a screen_use entry for WCAG screen use")
+    if set(screen.get("contrast", {})) != set(substrate_hex) or set(screen.get("text", {})) != set(substrate_hex):
+        fail(f"{ink['id']} screen_use must cover every substrate")
+    for substrate_id, hex_value in substrate_hex.items():
+        ratio = _contrast(ink["hex"], hex_value)
+        if abs(ratio - screen["contrast"][substrate_id]) > 0.02:
+            fail(f"{ink['id']} contrast on {substrate_id} should be {ratio:.2f}")
+        level = "body" if ratio >= 4.5 else "large" if ratio >= 3 else "fill-only"
+        if screen["text"][substrate_id] != level:
+            fail(f"{ink['id']} text level on {substrate_id} should be {level}")
+if "screen_rules" not in colors:
+    fail("colors.json needs screen_rules")
+
 palettes = colors.get("palettes", [])
 palette_ids = require_unique(palettes, "palette")
 defaults = colors.get("defaults", {})
@@ -129,6 +157,13 @@ for palette in palettes:
         fail(f"{palette['id']} one-ink mode must reference exactly one ink")
     if palette.get("mode") != "pure one-ink" and len(palette_inks) != 2:
         fail(f"{palette['id']} two-ink mode must reference exactly two inks")
+
+cjk = typography.get("cjk", {})
+cjk_ids = {family.get("id") for family in cjk.get("families", [])}
+if cjk_ids != {"cjk_sans", "cjk_serif"}:
+    fail("typography.json cjk block must define cjk_sans and cjk_serif")
+if [family["id"] for family in cjk["families"] if family.get("default")] != ["cjk_sans"]:
+    fail("cjk_sans (Noto Sans CJK) must be the only default CJK family")
 
 roles = typography.get("roles", [])
 require_unique(roles, "typography role")

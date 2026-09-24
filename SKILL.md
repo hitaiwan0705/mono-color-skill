@@ -236,6 +236,14 @@ Rules:
 - In `relaxed` work, create a clear strength difference: one typographic move may be audacious while all supporting type becomes sparse and functional.
 - Do not copy a reference's distinctive lettering, exact line breaks, or word arrangement. Translate only the broader contrast, orientation, and voice relationship into an original solution.
 
+### 4a. CJK Typefaces
+
+For Chinese, Japanese, or Korean strings, read the `cjk` block in `design-system/typography.json`:
+
+- **思源黑體 Noto Sans CJK** is the default for every CJK string: body, labels, captions, tables, charts, diagrams, and anything that must pass WCAG.
+- **思源宋體 Noto Serif CJK** is reserved for personality moments: a display title, a literary or reflective headline, a pull quote, or one statement line. Never use it below 20px on screen or for body, labels, charts, or microcopy.
+- Put the role's Latin face first and the CJK family second on the same element so mixed strings resolve consistently. Do not letter-space, uppercase, or mono-track CJK labels.
+
 ### 5. Communication Tone
 
 Write like an independent cultural poster, field journal, or community print notice:
@@ -250,6 +258,18 @@ For summer, movement, travel, leisure, music, and night subjects, make romantic 
 If text must be invented, prefer an English observation, plain declaration, object label, or small contradiction. Never reuse wording visible in reference images or repeat a stock phrase across unrelated outputs.
 
 For romantic, intimate, nostalgic, or poetic prompts, express feeling through one observable relationship: two figures sharing one edge, an object carrying signs of use, a crop that implies closeness, or a small distance between forms. Do not default to string lights, wine glasses, fluttering fabric, stars, flowers, sunset silhouettes, or cinematic haze. Those props describe a romance category; a specific relationship creates romance while preserving the reference set's graphic directness.
+
+## Screen, Slides, and Handout Use
+
+When the user asks to apply this system as a CIS to a web page, slide deck, handout, chart, or diagram instead of generating an image, keep the visual DNA and add these screen rules:
+
+1. **Tokens.** The substrate is the page background. The dominant ink carries body text, structure, and default chart marks; the accent ink carries one role only (decisions, focal marks, or the single highlighted path). Tints of either ink are density screens and do not count as extra inks.
+2. **WCAG 2.1 AA first.** Before using an ink for text, read its `screen_use` entry in `design-system/colors.json` for the chosen substrate. `body` may be used at any size; `large` only for text at least 24px (or 18.66px bold), icons, chart marks, and outlines; `fill-only` never as text or a lone meaningful mark on paper. For a filled plate, use paper text when `paper_text_on_ink` is at least 4.5, otherwise Carbon text when `carbon_text_on_ink` is at least 4.5. Re-check any text placed on a screen tint.
+3. **Choose the pair for readability.** For long reading, prefer `chromatic + black` pairs whose black ink carries body text. Do not choose a pair whose only text-capable ink is `large` or `fill-only`.
+4. **Categories without color alone.** With only two inks, encode categories by fill versus outline, solid versus dashed line, and a written label.
+5. **Theme.** A printed-paper system may ship a single light theme by choice; paint the substrate explicitly as the page background.
+6. **Typography.** Use the resolved role's Latin faces plus the CJK family from §4a. Keep one dramatic scale jump on the opening view; everything else follows a steady reading scale.
+7. **Imperfections off by default.** Halftone, bleed, and registration drift are image-layer effects; do not apply them to live text on screen.
 
 ## Composition Decision Flow
 
@@ -391,6 +411,7 @@ Always exclude:
 - If type is page-filling, is it the selected focal event while the remaining devices retreat?
 - Is the language terse, specific, and non-commercial?
 - Is the user's supplied subject preserved?
+- For screen, slide, or handout output: does every text color meet its `screen_use` level on the chosen substrate, and is every CJK string set in Noto Sans CJK except deliberate Noto Serif CJK display moments?
 - Are at least four structural features different from every supplied reference?
 - Did the run generate an image unless prompt-only was requested?
 
