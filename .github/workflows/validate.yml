@@ -20,6 +20,8 @@ jobs:
         run: python scripts/validate_evals.py
       - name: Test intent-based palette selection
         run: python scripts/test_palette_selection.py
+      - name: Test accessibility checks
+        run: python scripts/test_accessibility.py
       - name: Validate visual design system
         run: python scripts/validate_design_system.py
       - name: Check JSON syntax

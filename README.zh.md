@@ -6,10 +6,13 @@
 
 **v2.0 意象導向選色**。取消固定起始色，優先遵循指定色，依傳播目的、意象、底紙對比比較候選色票。[選色指南](docs/color-selection.md) · [決策圖](docs/color-decision.svg)。
 
+**v2.1 通用設計與 WCAG 2.2 AA 目標**。檢核實際色對、非色彩線索、文字辨識與等效文字；印刷校樣及數位整體驗證另行確認。[無障礙規範](docs/accessibility.md)。
+
+
 
 **为海报、Zine、肖像、包装与视觉观察笔记而生的单色 / 受控双色编辑图像 Skill。**
 
-[![Version](https://img.shields.io/badge/VERSION-2.0.0-2ea44f?style=flat-square&labelColor=333)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/VERSION-2.1.0-2ea44f?style=flat-square&labelColor=333)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/SKILLS-1-2ea44f?style=flat-square&labelColor=333)](./SKILL.md)
 [![Stars](https://img.shields.io/github/stars/hitaiwan0705/mono-color-skill?style=flat-square&label=STARS&color=e37f2c&labelColor=333)](https://github.com/hitaiwan0705/mono-color-skill/stargazers)
 [![Validate skill](https://github.com/hitaiwan0705/mono-color-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hitaiwan0705/mono-color-skill/actions/workflows/validate.yml)

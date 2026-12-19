@@ -6,10 +6,13 @@
 
 **v2.0 — Intent-based palettes.** No fixed starting ink; explicit colors take priority, otherwise compare intent tags and text contrast. [Selection guide](docs/color-selection.md) · [Decision diagram](docs/color-decision.svg).
 
+**v2.1 — Universal design and WCAG 2.2 AA target.** Review all ink/background placements, redundant visual cues, actual typography and equivalent text. Print uses physical proofing; digital content needs complete accessibility assessment. [Accessibility guide](docs/accessibility.md).
+
+
 
 **A one-ink and controlled two-ink editorial image skill for posters, zines, portraits, packaging, and visual field notes.**
 
-[![Version](https://img.shields.io/badge/VERSION-2.0.0-2ea44f?style=flat-square&labelColor=333)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/VERSION-2.1.0-2ea44f?style=flat-square&labelColor=333)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/SKILLS-1-2ea44f?style=flat-square&labelColor=333)](./SKILL.md)
 [![Stars](https://img.shields.io/github/stars/hitaiwan0705/mono-color-skill?style=flat-square&label=STARS&color=e37f2c&labelColor=333)](https://github.com/hitaiwan0705/mono-color-skill/stargazers)
 [![Validate skill](https://github.com/hitaiwan0705/mono-color-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hitaiwan0705/mono-color-skill/actions/workflows/validate.yml)

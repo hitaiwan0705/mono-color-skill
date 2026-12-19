@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.0] - 2026-12-19
+
+- Integrate seven universal design principles and WCAG 2.2 AA review across color decisions, artwork, and applicable digital delivery.
+- Evaluate all palette color pairs and actual foreground/background placements with size-dependent contrast thresholds.
+- Add evidence-based review template, accessibility tests and CI integration. Distinguish candidate results, proofing and complete web conformance.
+
 ## [2.0.0] - 2026-12-19
 
 - Replace fixed cobalt defaults with intent-ranked palette selection and explicit-color precedence.

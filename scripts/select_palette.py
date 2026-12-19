@@ -41,8 +41,11 @@ def select(tags=(), mode="two", substrate="substrate_neutral_white", explicit=()
     def result(pid, hexes, score, print_mode):
         text_ink = max(hexes,key=lambda h:contrast(h,paper))
         ratio = contrast(text_ink,paper)
+        from check_accessibility import palette_matrix
         return dict(palette_id=pid,ink_hexes=hexes,mode=print_mode,score=score,
-                    text_plate=text_ink,contrast=round(ratio,2),passes_text_contrast=ratio>=CATALOG["selection"]["minimum_text_contrast"])
+                    text_plate=text_ink,contrast=round(ratio,2),passes_text_contrast=ratio>=CATALOG["selection"]["minimum_text_contrast"],
+                    accessibility_status="candidate_only" if ratio>=4.5 else "requires_remediation",
+                    contrast_pairs=palette_matrix(hexes,paper))
     candidates=[]
     for p in CATALOG["palettes"]:
         ids=p["ink_ids"]; hexes=[INKS[i]["hex"] for i in ids]
@@ -58,7 +61,7 @@ def select(tags=(), mode="two", substrate="substrate_neutral_white", explicit=()
     if not candidates:
         warning="No catalog candidate meets the contrast target; request a darker hue-family ink or use paper knockout if readable."
     elif not candidates[0]["passes_text_contrast"]:
-        warning="Explicit colors retained; essential text needs a contrast remedy or revised color approval."
+        warning="Explicit colors retained; essential text needs a contrast remedy or revised color approval before accessible release."
     elif candidates[0]["score"]==0 and not explicit:
         warning="No intent-tag match; refine tags before committing this candidate."
     return dict(tags=sorted(tags),substrate_hex=paper,selected=candidates[0] if candidates else None,

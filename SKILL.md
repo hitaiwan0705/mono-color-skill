@@ -1,7 +1,7 @@
 ---
 name: mono-color
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 description: Generate original one-ink or controlled two-ink editorial images from any theme, sentence, article idea, object, or reference photo. Always use this skill when the user asks for 单色海报、双色印刷、单色调视觉、蓝色/绿色孔版印刷、risograph、网点照片、复古或当代编辑排版、zine poster, monochrome editorial poster, duotone print, or asks to use the mono-color style. It uses an adaptive white, gray, or pale-beige substrate, no more than two printing inks, active negative space, terse human language, and strong serif/grotesk/mono typography without making retro styling the default or copying a source composition, wording, logo, or artwork. Produce both the final generation prompt and the generated raster image unless the user explicitly asks for prompt only.
 ---
 
@@ -29,7 +29,7 @@ Extract four things before composing:
 
 - **Subject:** the one person, object, scene, or idea that must remain recognizable.
 - **Intent:** poetic observation, announcement, field note, personal statement, cultural poster, or specimen page.
-- **Words:** preserve exact supplied text in its original language. When no text is supplied, invent one English display phrase of 2-8 words and preserve it across retries. Omit display text only when the user explicitly requests a text-free image.
+- **Words:** preserve exact supplied text in its original language. When no text is supplied, invent one short display phrase in the intended audience’s language and preserve it across retries. Omit display text only when the user explicitly requests a text-free image.
 - **Image role:** hero photograph, isolated specimen, cropped fragment, texture source, or no supplied image.
 - **Representation:** faithful reproduction or abstract symbol extraction. Choose abstract symbol extraction when the user asks for abstract, artistic, loose, experimental, less realistic, or less photographic treatment.
 
@@ -47,7 +47,7 @@ Use the machine-readable catalogs in `design-system/` as the source of truth for
 subject: <one recognizable subject>
 intent: <one intent from Input Reading>
 exact_text: <user text, generated 2-8 word phrase, or none>
-text_language: <language of supplied text, otherwise English>
+text_language: <language of supplied text, otherwise audience language>
 representation: <faithful reproduction or abstract symbol extraction>
 ratio: <explicit ratio or 3:4>
 carrier: <one carrier ID from design-system/carriers.json or none>
@@ -76,7 +76,7 @@ Use these defaults whenever the user has not made the choice:
 
 - ratio: `3:4`;
 - representation: `faithful reproduction`, unless the user asks for abstract, artistic, loose, experimental, less realistic, or less photographic treatment;
-- text language: English for all invented display text, labels, and microcopy;
+- text language: prefer the audience’s language for essential information; choose English display text when appropriate to the brief; preserve exact supplied wording;
 - substrate: select from Neutral White `#FAFAF7`, Cool Gray `#E9E9E5`, or Pale Beige `#F5F1E8` according to the subject, image values, and ink contrast. Neutral White is the unspecified default; never assume beige or aged paper merely because the work uses halftone or risograph language;
 - mode and ink: controlled two-ink by default. Resolve ink through the Intent-based color selection section below. Never preselect a hue before analyzing the brief. The dominant plate carries 70%-85% and the accent plate carries 15%-30%. Switch to pure one-ink only when the user explicitly requests one ink, monochrome, or one named ink without a second color;
 - empty paper: `35%`;
@@ -89,9 +89,9 @@ Use these defaults whenever the user has not made the choice:
 - disruption: one off-center image crop; use one oversized word instead when there is no image.
 - imperfections: choose 0-2 subtle effects for contemporary editorial work and 2-3 effects for tactile, vintage, archival-aging, or explicitly rough work, using a stable hash of subject, exact text, palette, and layout; preserve the same seed across retries.
 
-Explicit user choices override defaults unless they violate the two-ink limit or the originality firewall. For identical inputs, resolve the same manifest; do not vary palette, layout, percentages, or process merely for novelty. This stabilizes the design procedure while image-generation details may still vary.
+Explicit user choices override style defaults within the two-ink limit and originality firewall. Apply universal design and WCAG 2.2 AA to applicable digital deliverables; resolve any conflict with accessibility before release. For identical inputs, resolve the same manifest; do not vary palette, layout, percentages, or process merely for novelty. This stabilizes the design procedure while image-generation details may still vary.
 
-## Intent-based color selection (v2.0)
+## Intent-based color selection (v2.1)
 
 1. Extract communication objective, audience, subject, desired feeling, and image/brand constraints. Explicit named inks, hex values, accessibility requirements and brand constraints take precedence. Generic color words restrict the hue family, not a single ink. If more than two required inks conflict, explain the trade-off and ask which to keep.
 2. Translate the brief to 2–5 English intent tags from `design-system/colors.json` (e.g. quiet, organic, assertive, legible, active, cinematic). Interpret the occasion and audience before the topic label. With insufficient evidence use neutral and legible as the intent, and disclose the assumption.
@@ -99,6 +99,15 @@ Explicit user choices override defaults unless they violate the two-ink limit or
 4. Assign dominant and accent plate roles based on hierarchy. Check sRGB relative luminance for essential type against paper (4.5:1 target); light inks can carry images while the darker plate carries text. Check halftone and overprint on the actual artwork; physical output requires a proof, and HSL is not device-independent colorimetry.
 5. Record selected palette, alternate candidate, tags, rationale, substrate, and text plate in the recipe. Freeze the selection for retries of the same brief. The score is an explicit design heuristic, not a validated psychological model. If the brief changes, re-evaluate.
 6. Use Traditional Chinese for explanation when the user writes in Traditional Chinese. For a request limited to palette advice or analysis, return only the recipe. For processes and research diagrams route to diagram-design, keeping editable SVG text and connections; apply mono-color only to a requested editorial illustration. For web UI layout route to gemini-frontend-design, and apply this print system only to specifically requested artwork.
+
+## Universal design and accessibility (mandatory review)
+
+Read [accessibility requirements](docs/accessibility.md) before composing or reviewing a visual. Use all seven universal design principles and applicable WCAG 2.2 AA requirements as design and acceptance criteria. Prefer 7:1 essential normal text where practical. WCAG assesses web content; apply contrast and perceptibility principles to print and verify printed proofs separately.
+
+- Use `select_palette.py` to examine all paper/ink and ink/ink pairs. Normal text needs 4.5:1; large text needs 3:1 (24 CSS px regular or 14 pt bold, approximately 18.67 CSS px); essential graphical objects and applicable UI component boundaries need 3:1 against adjacent colors. Compare unrounded ratios; a palette passing one pair is only a candidate. Inspect the actual placement over all backgrounds and actual reproduction, including halftone, overlap, opacity, and knockout.
+- Communicate categories, warnings and actions using labels, shape, line style or equivalent cues independent of hue. Review grayscale and color-vision simulations; conduct actual user/proof checks when applicable. Keep essential type legible; relax any editorial overlap, microtype, crop, distortion or texture rule that impairs comprehension.
+- Preserve exact supplied words and provide an equivalent text version for informative artwork. Prefer editable/selectable text where possible; web publications need semantic reading order, meaningful alternative text for informative imagery, and support for resize, reflow and spacing overrides. Interactive outputs need keyboard access, visible/unobscured focus, accessible controls and target size checks. Coordinate these criteria with the relevant diagram or frontend workflow.
+- Use `docs/accessibility-review-template.json` as the review format and `python3 scripts/check_accessibility.py <manifest>` to evaluate declared visual pairs and recorded manual checks. Record pass/fail/pending and actual evidence; if essential information is obscured, revise the design. If rendering, physical proof, user testing or full-page assessment is unavailable, disclose pending items and avoid claims of WCAG compliance. A palette check or generated image alone cannot establish full conformance.
 
 See [color decision diagram](docs/color-decision.svg) and [selection guide](docs/color-selection.md).
 
@@ -244,7 +253,7 @@ Rules:
 - Use one dramatic scale jump: largest text is 5-12 times the microcopy size.
 - Prefer lowercase for intimate statements and uppercase for public declarations.
 - Keep display copy to 2-8 words and all other copy sparse.
-- Default all invented words to natural English, even when the user's request is written in another language. Preserve user-supplied wording exactly and do not translate it unless asked.
+- Write invented text in the intended audience’s language unless the brief supports another language. Preserve user-supplied wording exactly and do not translate it unless asked.
 - Use exact readable wording only when the user supplies it or it carries the concept. Otherwise use plausible microtype as texture and do not invent organizations, URLs, sponsors, or event facts.
 - No gradient type, outline effects, drop shadows, inflated 3D letters, or generic luxury-fashion spacing.
 - Oversized type is valid when selected as the one focal event. Otherwise keep it subordinate to the selected image, object, crop, or overprint event.
@@ -260,9 +269,9 @@ Write like an independent cultural poster, field journal, or community print not
 - quiet confidence, dry wit, or factual clarity;
 - no sales language, CTA, hype, productivity slogans, or brand manifesto voice.
 
-For summer, movement, travel, leisure, music, and night subjects, make romantic freedom the default emotional register. Express it through a physical sensation, an open direction, an unhurried gesture, or a small relationship between subject and space. Favor fresh English fragments such as an observation or invitation, never a generic motivational slogan. For factual, civic, scientific, or archival subjects, let clarity override this romantic default.
+For summer, movement, travel, leisure, music, and night subjects, make romantic freedom the default emotional register. Express it through a physical sensation, an open direction, an unhurried gesture, or a small relationship between subject and space. Favor fresh short fragments such as an observation or invitation, never a generic motivational slogan. For factual, civic, scientific, or archival subjects, let clarity override this romantic default.
 
-If text must be invented, prefer an English observation, plain declaration, object label, or small contradiction. Never reuse wording visible in reference images or repeat a stock phrase across unrelated outputs.
+If text must be invented, prefer a concise observation, plain declaration, object label, or small contradiction. Never reuse wording visible in reference images or repeat a stock phrase across unrelated outputs.
 
 For romantic, intimate, nostalgic, or poetic prompts, express feeling through one observable relationship: two figures sharing one edge, an object carrying signs of use, a crop that implies closeness, or a small distance between forms. Do not default to string lights, wine glasses, fluttering fabric, stars, flowers, sunset silhouettes, or cinematic haze. Those props describe a romance category; a specific relationship creates romance while preserving the reference set's graphic directness.
 
@@ -382,6 +391,7 @@ Always exclude:
 - Mode: [pure one-ink / chromatic + black / complementary duotone / overprint duotone]
 - Ink: [exact one- or two-ink palette and hex values]
 - Color rationale: [intent tags, alternate candidate, text plate and reason]
+- Accessibility: [actual pair checks, redundant cues, text equivalent, review status and pending verification]
 - Layout: [layout family]
 - Type: [editorial voice + utility voice]
 - Process: [halftone/risograph/cyanotype/photocopy treatment]
@@ -389,6 +399,8 @@ Always exclude:
 ````
 
 ## Final Quality Gate
+
+First apply the mandatory universal design and accessibility review. Report contrast per actual essential element, redundant cues, equivalent text, and remaining verification. Where readability conflicts with the style checks below, prioritize accessibility.
 
 - Is there one intentionally selected white, gray, or pale-beige substrate and no more than two printing inks?
 - Does the result read as contemporary editorial by default, with vintage or aged styling present only when requested?

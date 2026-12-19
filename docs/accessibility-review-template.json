@@ -1,0 +1,27 @@
+{
+  "medium": "both",
+  "elements": [
+    {
+      "id": "headline-placeholder",
+      "kind": "text",
+      "foreground": "#30343A",
+      "backgrounds": [],
+      "font_px": null,
+      "bold": false
+    }
+  ],
+  "review": {
+    "color_independent_meaning": {"status": "pending", "evidence": ""},
+    "readable_hierarchy": {"status": "pending", "evidence": ""},
+    "grayscale_and_cvd_review": {"status": "pending", "evidence": ""},
+    "actual_artwork_review": {"status": "pending", "evidence": ""},
+    "exact_text_review": {"status": "pending", "evidence": ""},
+    "physical_proof": {"status": "pending", "evidence": ""},
+    "viewing_distance_and_lighting": {"status": "pending", "evidence": ""},
+    "text_equivalent": {"status": "pending", "evidence": ""},
+    "semantic_reading_order": {"status": "pending", "evidence": ""},
+    "resize_and_reflow": {"status": "pending", "evidence": ""},
+    "text_spacing": {"status": "pending", "evidence": ""},
+    "keyboard_focus_and_targets": {"status": "pending", "evidence": ""}
+  }
+}
