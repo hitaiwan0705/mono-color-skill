@@ -4,12 +4,15 @@
 
 # 单色编辑印刷
 
+**v2.0 意象導向選色**。取消固定起始色，優先遵循指定色，依傳播目的、意象、底紙對比比較候選色票。[選色指南](docs/color-selection.md) · [決策圖](docs/color-decision.svg)。
+
+
 **为海报、Zine、肖像、包装与视觉观察笔记而生的单色 / 受控双色编辑图像 Skill。**
 
-[![Version](https://img.shields.io/badge/VERSION-1.2.0-2ea44f?style=flat-square&labelColor=333)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/VERSION-2.0.0-2ea44f?style=flat-square&labelColor=333)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/SKILLS-1-2ea44f?style=flat-square&labelColor=333)](./SKILL.md)
-[![Stars](https://img.shields.io/github/stars/yanliudesign/mono-color-skill?style=flat-square&label=STARS&color=e37f2c&labelColor=333)](https://github.com/yanliudesign/mono-color-skill/stargazers)
-[![Validate skill](https://github.com/yanliudesign/mono-color-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/yanliudesign/mono-color-skill/actions/workflows/validate.yml)
+[![Stars](https://img.shields.io/github/stars/hitaiwan0705/mono-color-skill?style=flat-square&label=STARS&color=e37f2c&labelColor=333)](https://github.com/hitaiwan0705/mono-color-skill/stargazers)
+[![Validate skill](https://github.com/hitaiwan0705/mono-color-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hitaiwan0705/mono-color-skill/actions/workflows/validate.yml)
 
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-d97757?style=flat-square&labelColor=1a1a1a&logo=anthropic&logoColor=white)](https://claude.ai/code)
 [![SKILL.md](https://img.shields.io/badge/Agent-SKILL.md-214f9b?style=flat-square&labelColor=1a1a1a)](./SKILL.md)
@@ -89,11 +92,11 @@
 
 ## 油墨系统
 
-**单色主题：**钴蓝、皇家蓝、植物绿、薄荷绿、陶土橙、信号红、茄紫与炭黑。
+**單色示例（完整色票見 design-system/colors.json）：**钴蓝、皇家蓝、植物绿、薄荷绿、陶土橙、信号红、茄紫与炭黑。
 
 | 图例 | 油墨 | Hex |
 |---|---|---|
-| ![钴蓝](./swatches/cobalt.svg) | 钴蓝 / 群青 | `#2148B8` |
+| ![钴蓝](./swatches/cobalt.svg) | 鈷藍 | `#2148B8` |
 | ![皇家蓝](./swatches/royal-blue.svg) | 皇家蓝 | `#2058D4` |
 | ![植物绿](./swatches/botanical-green.svg) | 植物绿 | `#008A4B` |
 | ![薄荷绿](./swatches/mint-green.svg) | 薄荷绿 | `#5EB783` |
@@ -102,7 +105,7 @@
 | ![茄紫](./swatches/aubergine.svg) | 茄紫 | `#63365F` |
 | ![炭黑](./swatches/charcoal.svg) | 炭黑 | `#30343A` |
 
-**双色配方：**粉蓝 + 信号红、钴蓝 + 陶土橙、植物绿 + 酒红、炭黑 + 信号红、电光蓝 + 碳黑、薄荷绿 + 炭黑、群青 + 安全橙、青蓝 + 砖红、橘色 + 灰蓝。
+**雙色配方示例：**粉蓝 + 信号红、钴蓝 + 陶土橙、植物绿 + 酒红、炭黑 + 信号红、电光蓝 + 碳黑、薄荷绿 + 炭黑、群青 + 安全橙、青蓝 + 砖红、橘色 + 灰蓝。
 
 | 图例 | 双色配方 | Hex |
 |---|---|---|
@@ -146,7 +149,7 @@
 克隆到 Claude Code 的 skills 目录：
 
 ```bash
-git clone https://github.com/yanliudesign/mono-color-skill.git \
+git clone https://github.com/hitaiwan0705/mono-color-skill.git \
   ~/.claude/skills/mono-color
 ```
 

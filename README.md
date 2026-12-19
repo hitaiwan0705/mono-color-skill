@@ -4,12 +4,15 @@
 
 # Monocolor Editorial Print
 
+**v2.0 — Intent-based palettes.** No fixed starting ink; explicit colors take priority, otherwise compare intent tags and text contrast. [Selection guide](docs/color-selection.md) · [Decision diagram](docs/color-decision.svg).
+
+
 **A one-ink and controlled two-ink editorial image skill for posters, zines, portraits, packaging, and visual field notes.**
 
-[![Version](https://img.shields.io/badge/VERSION-1.2.0-2ea44f?style=flat-square&labelColor=333)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/VERSION-2.0.0-2ea44f?style=flat-square&labelColor=333)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/SKILLS-1-2ea44f?style=flat-square&labelColor=333)](./SKILL.md)
-[![Stars](https://img.shields.io/github/stars/yanliudesign/mono-color-skill?style=flat-square&label=STARS&color=e37f2c&labelColor=333)](https://github.com/yanliudesign/mono-color-skill/stargazers)
-[![Validate skill](https://github.com/yanliudesign/mono-color-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/yanliudesign/mono-color-skill/actions/workflows/validate.yml)
+[![Stars](https://img.shields.io/github/stars/hitaiwan0705/mono-color-skill?style=flat-square&label=STARS&color=e37f2c&labelColor=333)](https://github.com/hitaiwan0705/mono-color-skill/stargazers)
+[![Validate skill](https://github.com/hitaiwan0705/mono-color-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hitaiwan0705/mono-color-skill/actions/workflows/validate.yml)
 
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-d97757?style=flat-square&labelColor=1a1a1a&logo=anthropic&logoColor=white)](https://claude.ai/code)
 [![SKILL.md](https://img.shields.io/badge/Agent-SKILL.md-214f9b?style=flat-square&labelColor=1a1a1a)](./SKILL.md)
@@ -89,11 +92,11 @@ All of these formats can use a single ink to reduce production costs while retai
 
 ## Ink system
 
-**One-ink palette:** Cobalt, Royal Blue, Botanical Green, Mint Green, Terracotta Orange, Signal Red, Aubergine, and Charcoal.
+**Illustrative one-ink palette (full catalog in design-system/colors.json):** Cobalt, Royal Blue, Botanical Green, Mint Green, Terracotta Orange, Signal Red, Aubergine, and Charcoal.
 
 | Swatch | Ink | Hex |
 |---|---|---|
-| ![Cobalt](./swatches/cobalt.svg) | Cobalt / Ultramarine | `#2148B8` |
+| ![Cobalt](./swatches/cobalt.svg) | Cobalt | `#2148B8` |
 | ![Royal Blue](./swatches/royal-blue.svg) | Royal Blue | `#2058D4` |
 | ![Botanical Green](./swatches/botanical-green.svg) | Botanical Green | `#008A4B` |
 | ![Mint Green](./swatches/mint-green.svg) | Mint Green | `#5EB783` |
@@ -102,7 +105,7 @@ All of these formats can use a single ink to reduce production costs while retai
 | ![Aubergine](./swatches/aubergine.svg) | Aubergine | `#63365F` |
 | ![Charcoal](./swatches/charcoal.svg) | Charcoal | `#30343A` |
 
-**Two-ink recipes:** Powder Blue + Signal Red, Cobalt + Terracotta, Botanical Green + Oxblood, Charcoal + Signal Red, Electric Blue + Carbon, Mint Green + Charcoal, Ultramarine + Safety Orange, Cyan + Brick Red, and Tangerine + Slate Blue.
+**Illustrative two-ink recipes:** Powder Blue + Signal Red, Cobalt + Terracotta, Botanical Green + Oxblood, Charcoal + Signal Red, Electric Blue + Carbon, Mint Green + Charcoal, Ultramarine + Safety Orange, Cyan + Brick Red, and Tangerine + Slate Blue.
 
 | Swatches | Two-ink recipe | Hex |
 |---|---|---|
@@ -146,7 +149,7 @@ In two-ink work, the dominant plate normally carries 70%–85% of the printed ar
 Clone the repository into your Claude Code skills directory:
 
 ```bash
-git clone https://github.com/yanliudesign/mono-color-skill.git \
+git clone https://github.com/hitaiwan0705/mono-color-skill.git \
 	~/.claude/skills/mono-color
 ```
 

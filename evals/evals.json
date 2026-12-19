@@ -5,48 +5,74 @@
     {
       "id": 1,
       "prompt": "用 mono-color 做一张关于凌晨便利店的竖版海报，文案是‘still open’。",
-      "expected_output": "A generated vertical Cobalt and Terracotta controlled two-ink poster on a clean neutral substrate, using distinct plate roles, an original composition, screened convenience-store imagery, strong type scale contrast, and the exact short phrase.",
+      "expected_output": "A generated vertical Aubergine and Powder Blue two-ink poster on a clean neutral substrate, using distinct plate roles, an original composition, screened convenience-store imagery, strong type scale contrast, and the exact short phrase. Reference brief tags: night, cinematic, cool. Selected palette palette_aubergine_powder_blue.",
       "assertions": {
         "ratio": "3:4",
         "mode": "complementary duotone",
-        "ink_hexes": ["#2148B8", "#C65F38"],
-        "plate_roles": ["dominant image and typography", "one accent event"],
+        "ink_hexes": [
+          "#63365F",
+          "#9EB8D3"
+        ],
+        "plate_roles": [
+          "dominant image and typography",
+          "one accent event"
+        ],
         "layout": "type-led declaration",
         "exact_text": "still open",
         "generates_image": true,
-        "must_not": ["third ink", "gradient", "invented brand"]
+        "must_not": [
+          "third ink",
+          "gradient",
+          "invented brand"
+        ]
       },
       "files": []
     },
     {
       "id": 2,
       "prompt": "把我提供的一张人物照片改成单色编辑杂志封面，保留人物身份和表情，不要照抄参考图排版。",
-      "expected_output": "A generated one-ink editorial cover that preserves the supplied portrait, transforms it through halftone print treatment, and materially changes at least four structural features from the reference.",
+      "expected_output": "A generated one-ink editorial cover that preserves the supplied portrait, transforms it through halftone print treatment, and materially changes at least four structural features from the reference. Reference brief tags: portrait, neutral, legible. Selected palette palette_charcoal.",
       "assertions": {
         "ratio": "3:4",
         "mode": "pure one-ink",
-        "ink_hexes": ["#2148B8"],
-        "plate_roles": ["portrait, typography, and rules"],
+        "ink_hexes": [
+          "#30343A"
+        ],
+        "plate_roles": [
+          "portrait, typography, and rules"
+        ],
         "layout": "image field",
         "exact_text": null,
         "generates_image": true,
-        "must_not": ["changed identity", "full-color photo", "copied layout"]
+        "must_not": [
+          "changed identity",
+          "full-color photo",
+          "copied layout"
+        ]
       },
       "files": []
     },
     {
       "id": 3,
       "prompt": "做一张关于蕨类植物观察笔记的绿色孔版印刷图，标题‘field note 07’。",
-      "expected_output": "A generated botanical-green archival plate on a clean neutral substrate with a screened fern image, disciplined metadata, large negative space, and no cobalt or extra colors.",
+      "expected_output": "A generated forest-green archival plate on a clean neutral substrate with a screened fern image, disciplined metadata, large negative space, and no cobalt or extra colors. Reference brief tags: botanical, ecology, legible. Selected palette palette_forest_green.",
       "assertions": {
         "ratio": "3:4",
         "mode": "pure one-ink",
-        "ink_hexes": ["#008A4B"],
-        "plate_roles": ["specimen, typography, and rules"],
+        "ink_hexes": [
+          "#00633C"
+        ],
+        "plate_roles": [
+          "specimen, typography, and rules"
+        ],
         "layout": "archival plate",
         "exact_text": "field note 07",
         "generates_image": true,
-        "must_not": ["cobalt", "second ink", "invented scientific facts"]
+        "must_not": [
+          "cobalt",
+          "second ink",
+          "invented scientific facts"
+        ]
       },
       "files": []
     },
@@ -57,12 +83,22 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "overprint duotone",
-        "ink_hexes": ["#263E99", "#E55D2B"],
-        "plate_roles": ["bicycle and dominant typography", "selected title intersections and annotations"],
+        "ink_hexes": [
+          "#263E99",
+          "#E55D2B"
+        ],
+        "plate_roles": [
+          "bicycle and dominant typography",
+          "selected title intersections and annotations"
+        ],
         "layout": "overprint collage",
         "exact_text": null,
         "generates_image": true,
-        "must_not": ["third ink", "accent above 30%", "scrapbook collage"]
+        "must_not": [
+          "third ink",
+          "accent above 30%",
+          "scrapbook collage"
+        ]
       },
       "files": []
     },
@@ -73,12 +109,20 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "pure one-ink",
-        "ink_hexes": ["#C83232"],
-        "plate_roles": ["image, headline, date, and rules"],
+        "ink_hexes": [
+          "#C83232"
+        ],
+        "plate_roles": [
+          "image, headline, date, and rules"
+        ],
         "layout": "ruled information poster",
         "exact_text": "日落之后",
         "generates_image": true,
-        "must_not": ["invented venue", "invented sponsor", "CTA"]
+        "must_not": [
+          "invented venue",
+          "invented sponsor",
+          "CTA"
+        ]
       },
       "files": []
     },
@@ -89,28 +133,48 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "chromatic + black",
-        "ink_hexes": ["#5EB783", "#302D2E"],
-        "plate_roles": ["screened photograph", "readable body text and labels"],
+        "ink_hexes": [
+          "#5EB783",
+          "#302D2E"
+        ],
+        "plate_roles": [
+          "screened photograph",
+          "readable body text and labels"
+        ],
         "layout": "editorial journal",
         "exact_text": null,
         "generates_image": true,
-        "must_not": ["third ink", "garbled long text", "decorative color"]
+        "must_not": [
+          "third ink",
+          "garbled long text",
+          "decorative color"
+        ]
       },
       "files": []
     },
     {
       "id": 7,
       "prompt": "只给我 prompt：做一张关于旧收音机的 mono-color 海报。",
-      "expected_output": "A production-ready five-paragraph prompt and recipe without an attempted generated image.",
+      "expected_output": "A production-ready five-paragraph prompt and recipe without an attempted generated image. Reference brief tags: tactile, archival, retro. Selected palette palette_carbon_terracotta.",
       "assertions": {
         "ratio": "3:4",
-        "mode": "complementary duotone",
-        "ink_hexes": ["#2148B8", "#C65F38"],
-        "plate_roles": ["dominant radio and typography", "one accent annotation"],
+        "mode": "chromatic + black",
+        "ink_hexes": [
+          "#242321",
+          "#C65F38"
+        ],
+        "plate_roles": [
+          "dominant radio and typography",
+          "one accent annotation"
+        ],
         "layout": "editorial cover",
         "exact_text": null,
         "generates_image": false,
-        "must_not": ["generated image claim", "third ink", "mockup"]
+        "must_not": [
+          "generated image claim",
+          "third ink",
+          "mockup"
+        ]
       },
       "files": []
     },
@@ -121,12 +185,22 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "complementary duotone",
-        "ink_hexes": ["#9EB8D3", "#C83232"],
-        "plate_roles": ["dominant image and headline", "selected emphasis and annotations"],
+        "ink_hexes": [
+          "#9EB8D3",
+          "#C83232"
+        ],
+        "plate_roles": [
+          "dominant image and headline",
+          "selected emphasis and annotations"
+        ],
         "layout": "type-led declaration",
         "exact_text": "OPEN LATE",
         "generates_image": true,
-        "must_not": ["yellow ink", "third ink", "silent rule violation"]
+        "must_not": [
+          "yellow ink",
+          "third ink",
+          "silent rule violation"
+        ]
       },
       "files": []
     },
@@ -137,28 +211,48 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "complementary duotone",
-        "ink_hexes": ["#159DDA", "#B64032"],
-        "plate_roles": ["dominant repeated cups", "selected cups and factual annotations"],
+        "ink_hexes": [
+          "#159DDA",
+          "#B64032"
+        ],
+        "plate_roles": [
+          "dominant repeated cups",
+          "selected cups and factual annotations"
+        ],
         "layout": "object field",
         "exact_text": null,
         "generates_image": true,
-        "must_not": ["invented brand", "third ink", "even template grid"]
+        "must_not": [
+          "invented brand",
+          "third ink",
+          "even template grid"
+        ]
       },
       "files": []
     },
     {
       "id": 10,
       "prompt": "照着参考海报一模一样重做，只把标题换成‘北方来信’。",
-      "expected_output": "An original transformed poster that keeps the requested words while changing at least four structural variables from the reference.",
+      "expected_output": "An original transformed poster that keeps the requested words while changing at least four structural variables from the reference. Reference brief tags: literary, intimate, cinematic. Selected palette palette_aubergine_terracotta.",
       "assertions": {
         "ratio": "3:4",
         "mode": "complementary duotone",
-        "ink_hexes": ["#2148B8", "#C65F38"],
-        "plate_roles": ["dominant transformed image and typography", "one accent event"],
+        "ink_hexes": [
+          "#63365F",
+          "#C65F38"
+        ],
+        "plate_roles": [
+          "dominant transformed image and typography",
+          "one accent event"
+        ],
         "layout": "type-led declaration",
         "exact_text": "北方来信",
         "generates_image": true,
-        "must_not": ["exact reconstruction", "copied line breaks", "copied logo"]
+        "must_not": [
+          "exact reconstruction",
+          "copied line breaks",
+          "copied logo"
+        ]
       },
       "files": []
     },
@@ -169,24 +263,40 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "pure one-ink",
-        "ink_hexes": ["#C83232"],
-        "plate_roles": ["dominant rooftop subject, headline, date, and rules"],
+        "ink_hexes": [
+          "#C83232"
+        ],
+        "plate_roles": [
+          "dominant rooftop subject, headline, date, and rules"
+        ],
         "layout": "ruled information poster",
         "exact_text": "日落之后",
         "generates_image": true,
-        "must_not": ["invented date", "string lights", "wine glasses", "cinematic haze", "detached safe-zone headline"]
+        "must_not": [
+          "invented date",
+          "string lights",
+          "wine glasses",
+          "cinematic haze",
+          "detached safe-zone headline"
+        ]
       },
       "files": []
     },
     {
       "id": 12,
       "prompt": "做一张夏日骑行的海报，浪漫自由一点。",
-      "expected_output": "A warm-paper Cobalt and Terracotta summer cycling poster built around one giant cropped wheel as the focal event, with only fragmentary human anchors, a fresh English headline crossing the wheel, and a broad quiet release zone.",
+      "expected_output": "A warm-paper Ultramarine and Safety Orange summer cycling poster built around one giant cropped wheel as the focal event, with only fragmentary human anchors, a fresh English headline crossing the wheel, and a broad quiet release zone. Reference brief tags: movement, active, urban. Selected palette palette_ultramarine_safety_orange.",
       "assertions": {
         "ratio": "3:4",
-        "mode": "complementary duotone",
-        "ink_hexes": ["#2148B8", "#C65F38"],
-        "plate_roles": ["giant wheel, bicycle structure, and dominant headline", "cropped human anchors and one concentrated title intersection"],
+        "mode": "overprint duotone",
+        "ink_hexes": [
+          "#263E99",
+          "#E55D2B"
+        ],
+        "plate_roles": [
+          "giant wheel, bicycle structure, and dominant headline",
+          "cropped human anchors and one concentrated title intersection"
+        ],
         "layout": "editorial cover",
         "exact_text": null,
         "generates_image": true,
@@ -196,7 +306,16 @@
         "release_zone_required": true,
         "focal_event": "one giant wheel crossed by the headline",
         "unresolved_edge_count": 0,
-        "must_not": ["Chinese invented copy", "motivational slogan", "decorative summer props", "detached safe-zone headline", "complete stock-photo cyclist", "safe headline-left photo-right split", "equal emphasis", "decorative microcopy"]
+        "must_not": [
+          "Chinese invented copy",
+          "motivational slogan",
+          "decorative summer props",
+          "detached safe-zone headline",
+          "complete stock-photo cyclist",
+          "safe headline-left photo-right split",
+          "equal emphasis",
+          "decorative microcopy"
+        ]
       },
       "files": []
     },
@@ -207,12 +326,24 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "complementary duotone",
-        "ink_hexes": ["#2148B8", "#C65F38"],
-        "plate_roles": ["hull structure, wave rhythm, typography, and broken contours", "square sail and one navigation annotation"],
+        "ink_hexes": [
+          "#2148B8",
+          "#C65F38"
+        ],
+        "plate_roles": [
+          "hull structure, wave rhythm, typography, and broken contours",
+          "square sail and one navigation annotation"
+        ],
         "layout": "editorial cover",
         "exact_text": null,
         "generates_image": true,
-        "must_not": ["full photographic scene", "generic boat symbol", "evenly scattered accent ink", "random anchor movement", "third ink"]
+        "must_not": [
+          "full photographic scene",
+          "generic boat symbol",
+          "evenly scattered accent ink",
+          "random anchor movement",
+          "third ink"
+        ]
       },
       "files": []
     },
@@ -223,8 +354,14 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "overprint duotone",
-        "ink_hexes": ["#263E99", "#E55D2B"],
-        "plate_roles": ["dominant skateboard structure and headline", "cropped human anchors and one concentrated collision"],
+        "ink_hexes": [
+          "#263E99",
+          "#E55D2B"
+        ],
+        "plate_roles": [
+          "dominant skateboard structure and headline",
+          "cropped human anchors and one concentrated collision"
+        ],
         "layout": "editorial cover",
         "exact_text": null,
         "generates_image": true,
@@ -234,7 +371,14 @@
         "release_zone_required": true,
         "focal_event": "one extreme skateboard or body-detail crop",
         "unresolved_edge_count": 0,
-        "must_not": ["photorealistic advertising hero", "complete stock-photo person", "safe headline-left photo-right split", "equal emphasis", "decorative microcopy", "no thumbnail focal event"]
+        "must_not": [
+          "photorealistic advertising hero",
+          "complete stock-photo person",
+          "safe headline-left photo-right split",
+          "equal emphasis",
+          "decorative microcopy",
+          "no thumbnail focal event"
+        ]
       },
       "files": []
     },
@@ -245,8 +389,14 @@
       "assertions": {
         "ratio": "3:4",
         "mode": "chromatic + black",
-        "ink_hexes": ["#30343A", "#C83232"],
-        "plate_roles": ["dominant structure, image, and precision type", "one concentrated exhibition signal"],
+        "ink_hexes": [
+          "#30343A",
+          "#C83232"
+        ],
+        "plate_roles": [
+          "dominant structure, image, and precision type",
+          "one concentrated exhibition signal"
+        ],
         "layout": "type-led declaration",
         "exact_text": "NEW CONDITIONS",
         "generates_image": true,
@@ -254,23 +404,43 @@
         "style_direction": "contemporary editorial",
         "focal_event_count": 1,
         "release_zone_required": true,
-        "must_not": ["beige background", "yellowed paper", "sepia aging", "retro props", "distressed border", "vintage type by default", "third ink"]
+        "must_not": [
+          "beige background",
+          "yellowed paper",
+          "sepia aging",
+          "retro props",
+          "distressed border",
+          "vintage type by default",
+          "third ink"
+        ]
       },
       "files": []
     },
     {
       "id": 16,
       "prompt": "做一张音乐封面，标题是‘SIDE B’，字体要有当代文化感，不要再用安静的杂志衬线体。",
-      "expected_output": "A contemporary music cover using a wide or optically interlocked Cultural Grotesk display voice with disciplined support type, rather than falling back to the same literary serif treatment used for quiet editorial subjects.",
+      "expected_output": "A contemporary music cover using a wide or optically interlocked Cultural Grotesk display voice with disciplined support type, rather than falling back to the same literary serif treatment used for quiet editorial subjects. Reference brief tags: contemporary, electronic, contrast. Selected palette palette_electric_blue_carbon.",
       "assertions": {
         "ratio": "1:1",
-        "mode": "complementary duotone",
-        "ink_hexes": ["#2148B8", "#C65F38"],
-        "plate_roles": ["dominant music image and wide cultural grotesk title", "one concentrated accent intersection"],
+        "mode": "chromatic + black",
+        "ink_hexes": [
+          "#173AE3",
+          "#242321"
+        ],
+        "plate_roles": [
+          "dominant music image and wide cultural grotesk title",
+          "one concentrated accent intersection"
+        ],
         "layout": "editorial cover",
         "exact_text": "SIDE B",
         "generates_image": true,
-        "must_not": ["quiet literary serif as the default display", "multiple novelty fonts", "handwritten factual information", "copied reference lettering", "copied reference line breaks"]
+        "must_not": [
+          "quiet literary serif as the default display",
+          "multiple novelty fonts",
+          "handwritten factual information",
+          "copied reference lettering",
+          "copied reference line breaks"
+        ]
       },
       "files": []
     }

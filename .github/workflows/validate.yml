@@ -18,6 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Validate evaluation contract
         run: python scripts/validate_evals.py
+      - name: Test intent-based palette selection
+        run: python scripts/test_palette_selection.py
       - name: Validate visual design system
         run: python scripts/validate_design_system.py
       - name: Check JSON syntax

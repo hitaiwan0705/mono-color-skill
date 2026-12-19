@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0] - 2026-12-19
+
+- Replace fixed cobalt defaults with intent-ranked palette selection and explicit-color precedence.
+- Complete machine-readable palette coverage, add HSL metadata, contrast screening, recipe rationale, and regression tests.
+- Add editable decision diagram and cross-skill routing. Preserve original asset attribution and license.
+
+
 All notable changes to this project are documented in this file.
 
 ## Unreleased

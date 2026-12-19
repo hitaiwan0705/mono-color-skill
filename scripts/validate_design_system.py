@@ -112,8 +112,15 @@ if defaults.get("substrate_id") not in substrate_ids:
     fail("color defaults must reference a known substrate")
 if defaults.get("style_direction") != "contemporary editorial":
     fail("contemporary editorial must be the default style direction")
-if defaults.get("palette_id") not in palette_ids:
-    fail("color defaults must reference a known palette")
+if "palette_id" in defaults or defaults.get("selection") != "intent-ranked":
+    fail("color defaults must use intent-ranked selection with no fixed palette")
+for ink in inks:
+    hsl = ink.get("hsl", [])
+    if len(hsl) != 3 or not 0 <= hsl[0] <= 360 or any(not 0 <= v <= 100 for v in hsl[1:]):
+        fail(f"{ink['id']} requires valid HSL")
+for palette in palettes:
+    if not palette.get("intent_tags"):
+        fail(f"{palette['id']} needs intent tags")
 if defaults.get("mode") != "controlled two-ink":
     fail("color defaults must select controlled two-ink mode")
 if defaults.get("dominant_percent") != [70, 85] or defaults.get("accent_percent") != [15, 30]:

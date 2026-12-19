@@ -1,5 +1,7 @@
 ---
 name: mono-color
+metadata:
+  version: "2.0.0"
 description: Generate original one-ink or controlled two-ink editorial images from any theme, sentence, article idea, object, or reference photo. Always use this skill when the user asks for 单色海报、双色印刷、单色调视觉、蓝色/绿色孔版印刷、risograph、网点照片、复古或当代编辑排版、zine poster, monochrome editorial poster, duotone print, or asks to use the mono-color style. It uses an adaptive white, gray, or pale-beige substrate, no more than two printing inks, active negative space, terse human language, and strong serif/grotesk/mono typography without making retro styling the default or copying a source composition, wording, logo, or artwork. Produce both the final generation prompt and the generated raster image unless the user explicitly asks for prompt only.
 ---
 
@@ -51,7 +53,10 @@ ratio: <explicit ratio or 3:4>
 carrier: <one carrier ID from design-system/carriers.json or none>
 substrate: <one substrate ID and exact hex from design-system/colors.json>
 mode: <pure one-ink, chromatic + black, complementary duotone, or overprint duotone>
-palette: <one palette ID from design-system/colors.json>
+palette: <one palette ID or explicit custom hex pair>
+intent_tags: <2–5 tags>
+palette_alternative: <alternate eligible palette or explicit constraint>
+color_reason: <brief rationale and essential text plate>
 inks: <the palette's named ink or approved pair with exact hex values>
 plate_roles: <one explicit role per ink plate>
 layout: <one composition ID from design-system/compositions.json>
@@ -73,7 +78,7 @@ Use these defaults whenever the user has not made the choice:
 - representation: `faithful reproduction`, unless the user asks for abstract, artistic, loose, experimental, less realistic, or less photographic treatment;
 - text language: English for all invented display text, labels, and microcopy;
 - substrate: select from Neutral White `#FAFAF7`, Cool Gray `#E9E9E5`, or Pale Beige `#F5F1E8` according to the subject, image values, and ink contrast. Neutral White is the unspecified default; never assume beige or aged paper merely because the work uses halftone or risograph language;
-- mode and ink: controlled two-ink by default. Use Cobalt + Terracotta `#2148B8` + `#C65F38` for an unspecified subject, then select the closest approved pair for the subject. The dominant plate carries 70%-85% and the accent plate carries 15%-30%. Switch to pure one-ink only when the user explicitly requests one ink, monochrome, or one named ink without a second color;
+- mode and ink: controlled two-ink by default. Resolve ink through the Intent-based color selection section below. Never preselect a hue before analyzing the brief. The dominant plate carries 70%-85% and the accent plate carries 15%-30%. Switch to pure one-ink only when the user explicitly requests one ink, monochrome, or one named ink without a second color;
 - empty paper: `35%`;
 - visual tension: `relaxed` for reflective, travel, summer, leisure, lifestyle, and unspecified cultural subjects; `balanced` for ordinary events and editorial information; `assertive` only when the user requests a forceful declaration or the phrase itself is the subject;
 - focal event: choose exactly one strong visual event and make all other devices support or release it;
@@ -86,7 +91,16 @@ Use these defaults whenever the user has not made the choice:
 
 Explicit user choices override defaults unless they violate the two-ink limit or the originality firewall. For identical inputs, resolve the same manifest; do not vary palette, layout, percentages, or process merely for novelty. This stabilizes the design procedure while image-generation details may still vary.
 
-Resolve generic color words consistently: blue to Cobalt, green to Botanical Green, orange to Terracotta Orange, red to Signal Red, purple to Aubergine, and black to Charcoal. For generic green + black, use Mint Green + Charcoal. For generic blue + orange, use Cobalt + Terracotta. Exact named inks always take precedence over these aliases.
+## Intent-based color selection (v2.0)
+
+1. Extract communication objective, audience, subject, desired feeling, and image/brand constraints. Explicit named inks, hex values, accessibility requirements and brand constraints take precedence. Generic color words restrict the hue family, not a single ink. If more than two required inks conflict, explain the trade-off and ask which to keep.
+2. Translate the brief to 2–5 English intent tags from `design-system/colors.json` (e.g. quiet, organic, assertive, legible, active, cinematic). Interpret the occasion and audience before the topic label. With insufficient evidence use neutral and legible as the intent, and disclose the assumption.
+3. Compare at least two eligible palettes when possible using `python3 scripts/select_palette.py --tags quiet reflective --mode two --substrate substrate_neutral_white`. Pass explicit hexes using repeated `--ink`; pass a generic family with `--family`. When the script is unavailable, apply its rule manually: 3 points per matching tag, exclude palettes that cannot provide 4.5:1 text contrast on the selected substrate, sort ties by palette ID. An explicit color pair may be outside the catalog; retain exact requested hexes, flag contrast failures, and place essential text in a readable plate or paper knockout. Do not silently substitute a brand color.
+4. Assign dominant and accent plate roles based on hierarchy. Check sRGB relative luminance for essential type against paper (4.5:1 target); light inks can carry images while the darker plate carries text. Check halftone and overprint on the actual artwork; physical output requires a proof, and HSL is not device-independent colorimetry.
+5. Record selected palette, alternate candidate, tags, rationale, substrate, and text plate in the recipe. Freeze the selection for retries of the same brief. The score is an explicit design heuristic, not a validated psychological model. If the brief changes, re-evaluate.
+6. Use Traditional Chinese for explanation when the user writes in Traditional Chinese. For a request limited to palette advice or analysis, return only the recipe. For processes and research diagrams route to diagram-design, keeping editable SVG text and connections; apply mono-color only to a requested editorial illustration. For web UI layout route to gemini-frontend-design, and apply this print system only to specifically requested artwork.
+
+See [color decision diagram](docs/color-decision.svg) and [selection guide](docs/color-selection.md).
 
 ## Visual DNA
 
@@ -102,8 +116,9 @@ Default to controlled two-ink. Give the dominant and accent plates separate cont
 
 #### One-Ink Palette
 
-- **Cobalt / Ultramarine:** `#2148B8`, the default for technology, knowledge, cities, music, and cultural subjects.
+- **Cobalt:** `#2148B8`, one candidate for cool, crisp, structured or technical intent. Ultramarine is a distinct ink (`#263E99`).
 - **Royal Blue:** `#2058D4`, a brighter branch for youth culture, fashion, movement, and energetic editorial pages.
+- **Forest Green:** `#00633C`, for botanical and ecological work requiring strong small-text contrast.
 - **Botanical Green:** `#008A4B`, for botanical, ecological, archival, and explicitly green subjects.
 - **Mint Green:** `#5EB783`, for observation journals, soft natural subjects, and quiet editorial photography.
 - **Terracotta Orange:** `#C65F38`, for classical art, food, travel, summer, and tactile objects.
@@ -113,7 +128,7 @@ Default to controlled two-ink. Give the dominant and accent plates separate cont
 
 #### Two-Ink Recipes
 
-Use a known pair rather than improvising arbitrary colors:
+Compare suitable pairs in the catalog first. Explicit custom brand colors are allowed within the two-ink limit. The following are illustrative recipes:
 
 - **Powder Blue + Signal Red:** `#9EB8D3` + `#C83232` for guides, announcements, and information-heavy editorial pages.
 - **Cobalt + Terracotta:** `#2148B8` + `#C65F38` for travel, summer, food, and lifestyle subjects.
@@ -129,7 +144,7 @@ Use a known pair rather than improvising arbitrary colors:
 
 1. **Pure one-ink:** one ink carries image, typography, and rules through density changes. Use this when the user explicitly requests one ink, monochrome, or one named ink without a second color.
 2. **Chromatic ink + black:** the chromatic plate carries the photograph or dominant graphic; carbon or charcoal carries long text and precision labels. This is the default branch for quiet, observational, natural, architectural, and long-form subjects.
-3. **Complementary duotone:** one dominant ink occupies 70%-85% of the printed area; the accent ink occupies 15%-30% and has a specific role such as dates, annotations, or selected objects. This is the general default, with Cobalt + Terracotta as the fallback pair.
+3. **Complementary duotone:** one dominant ink occupies 70%-85% of the printed area; the accent ink occupies 15%-30% and has a specific role such as dates, annotations, or selected objects. Evaluate the palette from the brief without a fixed hue fallback.
 4. **Overprint duotone:** two plates may overlap. The darker mixed appearance in overlap zones is a physical consequence of two inks and does not count as a third ink.
 
 Assign each plate a role before composing. Never scatter two colors as arbitrary decoration. These constraints keep the result mechanically printed rather than digitally color-graded.
@@ -366,6 +381,7 @@ Always exclude:
 
 - Mode: [pure one-ink / chromatic + black / complementary duotone / overprint duotone]
 - Ink: [exact one- or two-ink palette and hex values]
+- Color rationale: [intent tags, alternate candidate, text plate and reason]
 - Layout: [layout family]
 - Type: [editorial voice + utility voice]
 - Process: [halftone/risograph/cyanotype/photocopy treatment]

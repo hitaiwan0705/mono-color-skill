@@ -1,50 +1,864 @@
 {
   "schema_version": 1,
   "substrates": [
-    {"id": "substrate_neutral_white", "name": "Neutral White", "hex": "#FAFAF7", "role": "substrate", "counts_as_ink": false, "use_for": ["contemporary editorial", "culture", "events", "social", "image-led color"]},
-    {"id": "substrate_cool_gray", "name": "Cool Gray", "hex": "#E9E9E5", "role": "substrate", "counts_as_ink": false, "use_for": ["architecture", "technology", "charcoal-led systems", "restrained branding"]},
-    {"id": "substrate_pale_beige", "name": "Pale Beige", "hex": "#F5F1E8", "role": "substrate", "counts_as_ink": false, "use_for": ["tactile", "food", "travel", "intimate", "archive", "explicit nostalgia"]}
+    {
+      "id": "substrate_neutral_white",
+      "name": "Neutral White",
+      "hex": "#FAFAF7",
+      "role": "substrate",
+      "counts_as_ink": false,
+      "use_for": [
+        "contemporary editorial",
+        "culture",
+        "events",
+        "social",
+        "image-led color"
+      ]
+    },
+    {
+      "id": "substrate_cool_gray",
+      "name": "Cool Gray",
+      "hex": "#E9E9E5",
+      "role": "substrate",
+      "counts_as_ink": false,
+      "use_for": [
+        "architecture",
+        "technology",
+        "charcoal-led systems",
+        "restrained branding"
+      ]
+    },
+    {
+      "id": "substrate_pale_beige",
+      "name": "Pale Beige",
+      "hex": "#F5F1E8",
+      "role": "substrate",
+      "counts_as_ink": false,
+      "use_for": [
+        "tactile",
+        "food",
+        "travel",
+        "intimate",
+        "archive",
+        "explicit nostalgia"
+      ]
+    }
   ],
   "defaults": {
     "substrate_id": "substrate_neutral_white",
     "style_direction": "contemporary editorial",
-    "palette_id": "palette_cobalt_terracotta",
     "mode": "controlled two-ink",
-    "dominant_percent": [70, 85],
-    "accent_percent": [15, 30],
-    "one_ink_when": ["explicit one-ink request", "explicit monochrome request", "one named ink without a second color"]
+    "dominant_percent": [
+      70,
+      85
+    ],
+    "accent_percent": [
+      15,
+      30
+    ],
+    "one_ink_when": [
+      "explicit one-ink request",
+      "explicit monochrome request",
+      "one named ink without a second color",
+      "one explicitly requested color family"
+    ],
+    "selection": "intent-ranked"
   },
   "inks": [
-    {"id": "ink_cobalt", "name": "Cobalt", "hex": "#2148B8", "moods": ["knowledge", "city", "music", "culture"]},
-    {"id": "ink_royal_blue", "name": "Royal Blue", "hex": "#2058D4", "moods": ["youth", "fashion", "movement"]},
-    {"id": "ink_botanical_green", "name": "Botanical Green", "hex": "#008A4B", "moods": ["botanical", "ecology", "archive"]},
-    {"id": "ink_mint_green", "name": "Mint Green", "hex": "#5EB783", "moods": ["observation", "nature", "quiet"]},
-    {"id": "ink_terracotta", "name": "Terracotta Orange", "hex": "#C65F38", "moods": ["travel", "summer", "food", "tactile"]},
-    {"id": "ink_signal_red", "name": "Signal Red", "hex": "#C83232", "moods": ["declaration", "music", "event", "civic"]},
-    {"id": "ink_aubergine", "name": "Aubergine", "hex": "#63365F", "moods": ["literature", "cinema", "night", "intimate"]},
-    {"id": "ink_charcoal", "name": "Charcoal", "hex": "#30343A", "moods": ["architecture", "photography", "research"]},
-    {"id": "ink_powder_blue", "name": "Powder Blue", "hex": "#9EB8D3", "moods": ["guide", "information"]},
-    {"id": "ink_oxblood", "name": "Oxblood", "hex": "#8F3434", "moods": ["bookstore", "archive", "natural wine"]},
-    {"id": "ink_electric_blue", "name": "Electric Blue", "hex": "#173AE3", "moods": ["culture", "contrast"]},
-    {"id": "ink_carbon", "name": "Carbon", "hex": "#242321", "moods": ["culture", "image-led"]},
-    {"id": "ink_mint_charcoal", "name": "Warm Charcoal", "hex": "#302D2E", "moods": ["journal", "essay"]},
-    {"id": "ink_ultramarine", "name": "Ultramarine", "hex": "#263E99", "moods": ["movement", "urban", "youth"]},
-    {"id": "ink_safety_orange", "name": "Safety Orange", "hex": "#E55D2B", "moods": ["movement", "object", "urban"]},
-    {"id": "ink_cyan", "name": "Cyan", "hex": "#159DDA", "moods": ["product", "playful", "exhibition"]},
-    {"id": "ink_brick_red", "name": "Brick Red", "hex": "#B64032", "moods": ["product", "playful", "exhibition"]},
-    {"id": "ink_tangerine", "name": "Tangerine", "hex": "#E46C2D", "moods": ["market", "festival", "notice"]},
-    {"id": "ink_slate_blue", "name": "Slate Blue", "hex": "#4773A5", "moods": ["market", "festival", "notice"]}
+    {
+      "id": "ink_cobalt",
+      "name": "Cobalt",
+      "hex": "#2148B8",
+      "moods": [
+        "cool",
+        "structured",
+        "technical",
+        "crisp"
+      ],
+      "hsl": [
+        224.5,
+        69.6,
+        42.5
+      ]
+    },
+    {
+      "id": "ink_royal_blue",
+      "name": "Royal Blue",
+      "hex": "#2058D4",
+      "moods": [
+        "youth",
+        "fashion",
+        "movement"
+      ],
+      "hsl": [
+        221.3,
+        73.8,
+        47.8
+      ]
+    },
+    {
+      "id": "ink_botanical_green",
+      "name": "Botanical Green",
+      "hex": "#008A4B",
+      "moods": [
+        "botanical",
+        "ecology",
+        "archive"
+      ],
+      "hsl": [
+        152.6,
+        100.0,
+        27.1
+      ]
+    },
+    {
+      "id": "ink_mint_green",
+      "name": "Mint Green",
+      "hex": "#5EB783",
+      "moods": [
+        "observation",
+        "nature",
+        "quiet"
+      ],
+      "hsl": [
+        144.9,
+        38.2,
+        54.3
+      ]
+    },
+    {
+      "id": "ink_terracotta",
+      "name": "Terracotta Orange",
+      "hex": "#C65F38",
+      "moods": [
+        "travel",
+        "summer",
+        "food",
+        "tactile"
+      ],
+      "hsl": [
+        16.5,
+        55.9,
+        49.8
+      ]
+    },
+    {
+      "id": "ink_signal_red",
+      "name": "Signal Red",
+      "hex": "#C83232",
+      "moods": [
+        "declaration",
+        "music",
+        "event",
+        "civic"
+      ],
+      "hsl": [
+        0.0,
+        60.0,
+        49.0
+      ]
+    },
+    {
+      "id": "ink_aubergine",
+      "name": "Aubergine",
+      "hex": "#63365F",
+      "moods": [
+        "literature",
+        "cinema",
+        "night",
+        "intimate"
+      ],
+      "hsl": [
+        305.3,
+        29.4,
+        30.0
+      ]
+    },
+    {
+      "id": "ink_charcoal",
+      "name": "Charcoal",
+      "hex": "#30343A",
+      "moods": [
+        "architecture",
+        "photography",
+        "research",
+        "neutral",
+        "legible",
+        "structured",
+        "portrait"
+      ],
+      "hsl": [
+        216.0,
+        9.4,
+        20.8
+      ]
+    },
+    {
+      "id": "ink_powder_blue",
+      "name": "Powder Blue",
+      "hex": "#9EB8D3",
+      "moods": [
+        "guide",
+        "information"
+      ],
+      "hsl": [
+        210.6,
+        37.6,
+        72.4
+      ]
+    },
+    {
+      "id": "ink_oxblood",
+      "name": "Oxblood",
+      "hex": "#8F3434",
+      "moods": [
+        "bookstore",
+        "archive",
+        "natural wine"
+      ],
+      "hsl": [
+        0.0,
+        46.7,
+        38.2
+      ]
+    },
+    {
+      "id": "ink_electric_blue",
+      "name": "Electric Blue",
+      "hex": "#173AE3",
+      "moods": [
+        "culture",
+        "contrast"
+      ],
+      "hsl": [
+        229.7,
+        81.6,
+        49.0
+      ]
+    },
+    {
+      "id": "ink_carbon",
+      "name": "Carbon",
+      "hex": "#242321",
+      "moods": [
+        "culture",
+        "image-led"
+      ],
+      "hsl": [
+        40.0,
+        4.3,
+        13.5
+      ]
+    },
+    {
+      "id": "ink_mint_charcoal",
+      "name": "Warm Charcoal",
+      "hex": "#302D2E",
+      "moods": [
+        "journal",
+        "essay"
+      ],
+      "hsl": [
+        340.0,
+        3.2,
+        18.2
+      ]
+    },
+    {
+      "id": "ink_ultramarine",
+      "name": "Ultramarine",
+      "hex": "#263E99",
+      "moods": [
+        "movement",
+        "urban",
+        "youth"
+      ],
+      "hsl": [
+        227.5,
+        60.2,
+        37.5
+      ]
+    },
+    {
+      "id": "ink_safety_orange",
+      "name": "Safety Orange",
+      "hex": "#E55D2B",
+      "moods": [
+        "movement",
+        "object",
+        "urban"
+      ],
+      "hsl": [
+        16.1,
+        78.2,
+        53.3
+      ]
+    },
+    {
+      "id": "ink_cyan",
+      "name": "Cyan",
+      "hex": "#159DDA",
+      "moods": [
+        "product",
+        "playful",
+        "exhibition"
+      ],
+      "hsl": [
+        198.6,
+        82.4,
+        46.9
+      ]
+    },
+    {
+      "id": "ink_brick_red",
+      "name": "Brick Red",
+      "hex": "#B64032",
+      "moods": [
+        "product",
+        "playful",
+        "exhibition"
+      ],
+      "hsl": [
+        6.4,
+        56.9,
+        45.5
+      ]
+    },
+    {
+      "id": "ink_tangerine",
+      "name": "Tangerine",
+      "hex": "#E46C2D",
+      "moods": [
+        "market",
+        "festival",
+        "notice"
+      ],
+      "hsl": [
+        20.7,
+        77.2,
+        53.5
+      ]
+    },
+    {
+      "id": "ink_slate_blue",
+      "name": "Slate Blue",
+      "hex": "#4773A5",
+      "moods": [
+        "market",
+        "festival",
+        "notice"
+      ],
+      "hsl": [
+        211.9,
+        39.8,
+        46.3
+      ]
+    },
+    {
+      "id": "ink_forest_green",
+      "name": "Forest Green",
+      "hex": "#00633C",
+      "moods": [
+        "botanical",
+        "ecology",
+        "organic",
+        "legible"
+      ],
+      "hsl": [
+        156.4,
+        100.0,
+        19.4
+      ]
+    }
   ],
   "palettes": [
-    {"id": "palette_cobalt", "mode": "pure one-ink", "ink_ids": ["ink_cobalt"]},
-    {"id": "palette_terracotta", "mode": "pure one-ink", "ink_ids": ["ink_terracotta"]},
-    {"id": "palette_signal_red", "mode": "pure one-ink", "ink_ids": ["ink_signal_red"]},
-    {"id": "palette_aubergine", "mode": "pure one-ink", "ink_ids": ["ink_aubergine"]},
-    {"id": "palette_charcoal_signal_red", "mode": "chromatic + black", "ink_ids": ["ink_charcoal", "ink_signal_red"]},
-    {"id": "palette_cobalt_terracotta", "mode": "complementary duotone", "ink_ids": ["ink_cobalt", "ink_terracotta"]},
-    {"id": "palette_ultramarine_safety_orange", "mode": "overprint duotone", "ink_ids": ["ink_ultramarine", "ink_safety_orange"]},
-    {"id": "palette_botanical_oxblood", "mode": "complementary duotone", "ink_ids": ["ink_botanical_green", "ink_oxblood"]},
-    {"id": "palette_cyan_brick_red", "mode": "overprint duotone", "ink_ids": ["ink_cyan", "ink_brick_red"]},
-    {"id": "palette_mint_charcoal", "mode": "chromatic + black", "ink_ids": ["ink_mint_green", "ink_mint_charcoal"]}
-  ]
+    {
+      "id": "palette_cobalt",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_cobalt"
+      ],
+      "intent_tags": [
+        "cool",
+        "structured",
+        "technical",
+        "crisp"
+      ]
+    },
+    {
+      "id": "palette_terracotta",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_terracotta"
+      ],
+      "intent_tags": [
+        "travel",
+        "summer",
+        "food",
+        "tactile"
+      ]
+    },
+    {
+      "id": "palette_signal_red",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_signal_red"
+      ],
+      "intent_tags": [
+        "declaration",
+        "music",
+        "event",
+        "civic"
+      ]
+    },
+    {
+      "id": "palette_aubergine",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_aubergine"
+      ],
+      "intent_tags": [
+        "literature",
+        "cinema",
+        "night",
+        "intimate"
+      ]
+    },
+    {
+      "id": "palette_charcoal_signal_red",
+      "mode": "chromatic + black",
+      "ink_ids": [
+        "ink_charcoal",
+        "ink_signal_red"
+      ],
+      "intent_tags": [
+        "assertive",
+        "civic",
+        "exhibition",
+        "editorial",
+        "legible"
+      ]
+    },
+    {
+      "id": "palette_cobalt_terracotta",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_cobalt",
+        "ink_terracotta"
+      ],
+      "intent_tags": [
+        "warm",
+        "cool",
+        "travel",
+        "tactile",
+        "contrast"
+      ]
+    },
+    {
+      "id": "palette_ultramarine_safety_orange",
+      "mode": "overprint duotone",
+      "ink_ids": [
+        "ink_ultramarine",
+        "ink_safety_orange"
+      ],
+      "intent_tags": [
+        "active",
+        "movement",
+        "urban",
+        "energetic",
+        "contrast"
+      ]
+    },
+    {
+      "id": "palette_botanical_oxblood",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_botanical_green",
+        "ink_oxblood"
+      ],
+      "intent_tags": [
+        "organic",
+        "archival",
+        "literary",
+        "mature",
+        "tactile"
+      ]
+    },
+    {
+      "id": "palette_cyan_brick_red",
+      "mode": "overprint duotone",
+      "ink_ids": [
+        "ink_cyan",
+        "ink_brick_red"
+      ],
+      "intent_tags": [
+        "playful",
+        "product",
+        "repeated",
+        "energetic",
+        "contrast"
+      ]
+    },
+    {
+      "id": "palette_mint_charcoal",
+      "mode": "chromatic + black",
+      "ink_ids": [
+        "ink_mint_green",
+        "ink_mint_charcoal"
+      ],
+      "intent_tags": [
+        "quiet",
+        "reflective",
+        "natural",
+        "observational",
+        "legible"
+      ]
+    },
+    {
+      "id": "palette_royal_blue",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_royal_blue"
+      ],
+      "intent_tags": [
+        "youth",
+        "fashion",
+        "movement"
+      ]
+    },
+    {
+      "id": "palette_botanical_green",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_botanical_green"
+      ],
+      "intent_tags": [
+        "botanical",
+        "ecology",
+        "archive"
+      ]
+    },
+    {
+      "id": "palette_mint_green",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_mint_green"
+      ],
+      "intent_tags": [
+        "observation",
+        "nature",
+        "quiet"
+      ]
+    },
+    {
+      "id": "palette_charcoal",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_charcoal"
+      ],
+      "intent_tags": [
+        "architecture",
+        "photography",
+        "research",
+        "neutral",
+        "legible",
+        "structured",
+        "portrait"
+      ]
+    },
+    {
+      "id": "palette_powder_blue",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_powder_blue"
+      ],
+      "intent_tags": [
+        "guide",
+        "information"
+      ]
+    },
+    {
+      "id": "palette_oxblood",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_oxblood"
+      ],
+      "intent_tags": [
+        "bookstore",
+        "archive",
+        "natural wine"
+      ]
+    },
+    {
+      "id": "palette_electric_blue",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_electric_blue"
+      ],
+      "intent_tags": [
+        "culture",
+        "contrast"
+      ]
+    },
+    {
+      "id": "palette_carbon",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_carbon"
+      ],
+      "intent_tags": [
+        "culture",
+        "image-led"
+      ]
+    },
+    {
+      "id": "palette_ultramarine",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_ultramarine"
+      ],
+      "intent_tags": [
+        "movement",
+        "urban",
+        "youth"
+      ]
+    },
+    {
+      "id": "palette_safety_orange",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_safety_orange"
+      ],
+      "intent_tags": [
+        "movement",
+        "object",
+        "urban"
+      ]
+    },
+    {
+      "id": "palette_cyan",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_cyan"
+      ],
+      "intent_tags": [
+        "product",
+        "playful",
+        "exhibition"
+      ]
+    },
+    {
+      "id": "palette_brick_red",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_brick_red"
+      ],
+      "intent_tags": [
+        "product",
+        "playful",
+        "exhibition"
+      ]
+    },
+    {
+      "id": "palette_tangerine",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_tangerine"
+      ],
+      "intent_tags": [
+        "market",
+        "festival",
+        "notice"
+      ]
+    },
+    {
+      "id": "palette_slate_blue",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_slate_blue"
+      ],
+      "intent_tags": [
+        "market",
+        "festival",
+        "notice"
+      ]
+    },
+    {
+      "id": "palette_powder_blue_signal_red",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_powder_blue",
+        "ink_signal_red"
+      ],
+      "intent_tags": [
+        "informative",
+        "announcement",
+        "legible",
+        "crisp"
+      ]
+    },
+    {
+      "id": "palette_electric_blue_carbon",
+      "mode": "chromatic + black",
+      "ink_ids": [
+        "ink_electric_blue",
+        "ink_carbon"
+      ],
+      "intent_tags": [
+        "technical",
+        "electronic",
+        "energetic",
+        "contemporary",
+        "contrast"
+      ]
+    },
+    {
+      "id": "palette_tangerine_slate_blue",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_tangerine",
+        "ink_slate_blue"
+      ],
+      "intent_tags": [
+        "festive",
+        "warm",
+        "market",
+        "playful",
+        "movement"
+      ]
+    },
+    {
+      "id": "palette_aubergine_powder_blue",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_aubergine",
+        "ink_powder_blue"
+      ],
+      "intent_tags": [
+        "night",
+        "quiet",
+        "reflective",
+        "cool",
+        "cinematic"
+      ]
+    },
+    {
+      "id": "palette_oxblood_terracotta",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_oxblood",
+        "ink_terracotta"
+      ],
+      "intent_tags": [
+        "warm",
+        "mature",
+        "jazz",
+        "tactile",
+        "intimate"
+      ]
+    },
+    {
+      "id": "palette_botanical_terracotta",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_botanical_green",
+        "ink_terracotta"
+      ],
+      "intent_tags": [
+        "organic",
+        "natural",
+        "warm",
+        "folk",
+        "tactile"
+      ]
+    },
+    {
+      "id": "palette_charcoal_powder_blue",
+      "mode": "chromatic + black",
+      "ink_ids": [
+        "ink_charcoal",
+        "ink_powder_blue"
+      ],
+      "intent_tags": [
+        "structured",
+        "informative",
+        "legible",
+        "neutral",
+        "research"
+      ]
+    },
+    {
+      "id": "palette_aubergine_terracotta",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_aubergine",
+        "ink_terracotta"
+      ],
+      "intent_tags": [
+        "literary",
+        "intimate",
+        "mature",
+        "cinematic",
+        "warm"
+      ]
+    },
+    {
+      "id": "palette_carbon_terracotta",
+      "mode": "chromatic + black",
+      "ink_ids": [
+        "ink_carbon",
+        "ink_terracotta"
+      ],
+      "intent_tags": [
+        "tactile",
+        "archival",
+        "warm",
+        "restrained",
+        "retro"
+      ]
+    },
+    {
+      "id": "palette_forest_green",
+      "mode": "pure one-ink",
+      "ink_ids": [
+        "ink_forest_green"
+      ],
+      "intent_tags": [
+        "botanical",
+        "ecology",
+        "organic",
+        "legible"
+      ]
+    },
+    {
+      "id": "palette_forest_terracotta",
+      "mode": "complementary duotone",
+      "ink_ids": [
+        "ink_forest_green",
+        "ink_terracotta"
+      ],
+      "intent_tags": [
+        "organic",
+        "natural",
+        "warm",
+        "folk",
+        "tactile"
+      ]
+    }
+  ],
+  "selection": {
+    "priority": [
+      "explicit color or brand constraint",
+      "communication intent and audience",
+      "image and substrate contrast",
+      "stable tie break"
+    ],
+    "tag_weight": 3,
+    "neutral_tags": [
+      "neutral",
+      "legible"
+    ],
+    "minimum_text_contrast": 4.5,
+    "notes": "Intent tags are editable design hypotheses. HSL values describe sRGB appearance, not ink formulation or measured Lab. Contrast uses sRGB relative luminance; physical proofing is separate."
+  }
 }
